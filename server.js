@@ -1,15 +1,17 @@
 const express = require("express");
 
+const urlencoderParser = express.urlencoded({extended: false});
+
 let books = [
     {id: 1, book: "Начало после конца"},
     {id: 2, book: "Теневой раб"},
     {id: 3, book: "Повелитель тайн"}
 ];
-
 let port = 3000;
+let nextIndex = 4;
+
 //создаем объект приложения
 const app = express();
-
 
 //базовый вид обработчика для маршрута "/"
 app.get("/", function (req, res) {
@@ -20,21 +22,43 @@ app.get("/books", function (req, res){
     res.status(200).json(books);
 });
 
-app.get("/books/:id", function(req, res){
-    const id = Number(req.params.id);
+app.get("/books/add", function(req, res){
+    res.sendFile(__dirname + "/index.html");
+});
 
-    const book = books.find(b => b.id === id);
+function validateId(req, res, next){
+    const id = Number(req.params.id);
+    if(!Number.isInteger(id) || id <= 0){
+        return res.status(400).json({error: "id должен быть положительным целым числом"});
+    }
+
+    req.bookId = id;
+    next();
+}
+
+app.get("/books/:id", validateId, (req, res) => {
+
+    const book = books.find(b => b.id === req.bookId);
 
     if (!book){
-        res.status(404).json({error: "Не найдено книги с таким id"});
+       return res.status(404).json({error: "Не найдено книги с таким id"});
     }
 
     res.json(book);
-
 });
 
+app.post("/post", urlencoderParser, function(req, res){
+    if(!req.body){
+        return res.sendStatus(400);
+    }
+    
+    const title = req.body && req.body.bookName;
+    const newBook = {id: nextIndex++, book:title.trim()};
 
+    books.push(newBook);
 
+    res.redirect("books");
+});
 
 console.log(`http://localhost:${port}/books`);
 app.listen(port);
