@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
-
+from fastapi.responses import FileResponse
 app = FastAPI()
 @app.get("/")
 def read_root():
@@ -14,3 +14,13 @@ def about():
 def date():
     data = "26.12.2026"
     return HTMLResponse(content=data)
+@app.get("/page")
+def page():
+    return FileResponse("index.html")
+@app.get("/users/{id}")
+def users(id: int):
+    return HTMLResponse(f"твой айди: {id}")
+@app.get("/users/{id}/{balance}")
+def users(balance: float):
+
+    return HTMLResponse(f"your balance :{balance}")
