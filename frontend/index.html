@@ -5,5 +5,23 @@
     <title>Задачи</title>
 </head>
 <body>
+    <h2>Задачи</h2>
+    <button onclick="fetch('http://127.0.0.1:8000/tasks').then(r => r.text()).then(t => result.textContent = t)">GET /tasks</button>
+    <button onclick="fetch('http://127.0.0.1:8000/tasks/search?q=созвон').then(r => r.text()).then(t => result.textContent = t)">GET /tasks/search</button>
+    <button onclick="fetch('http://127.0.0.1:8000/tasks?name=Сходить%20в%20магазин', {method: 'POST'}).then(r => r.text()).then(t => result.textContent = t)">POST /tasks</button>
+    <button onclick="fetch('http://127.0.0.1:8000/tasks/3?name=Провести%20тренировку&done=true', {method: 'PUT'}).then(r => r.text()).then(t => result.textContent = t)">PUT /tasks/3</button>
+    <button onclick="fetch('http://127.0.0.1:8000/tasks/5', {method: 'DELETE'}).then(r => r.text()).then(t => result.textContent = t)">DELETE /tasks/5</button>
+
+    <h2>Пользователи</h2>
+    <button onclick="fetch('http://127.0.0.1:8000/users').then(r => r.text()).then(t => result.textContent = t)">GET /users</button>
+    <button onclick="fetch('http://127.0.0.1:8000/users?name=Павел', {method: 'POST'}).then(r => r.text()).then(t => result.textContent = t)">POST /users</button>
+    <button onclick="fetch('http://127.0.0.1:8000/users/1?name=Георгий', {method: 'PUT'}).then(r => r.text()).then(t => result.textContent = t)">PUT /users/1</button>
+    <button onclick="fetch('http://127.0.0.1:8000/users/2', {method: 'DELETE'}).then(r => r.text()).then(t => result.textContent = t)">DELETE /users/2</button>
+
+    <h2>Время</h2>
+    <button onclick="fetch('http://127.0.0.1:8000/time').then(r => r.text()).then(t => result.textContent = t)">GET /time</button>
+
+    <h3>Ответ сервера:</h3>
+    <pre id="result"></pre>
 </body>
 </html>
