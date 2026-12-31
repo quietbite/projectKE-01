@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8" />
-    <title>Задачи</title>
+    <title>Books API Test (Express)</title>
+
 </head>
 <body>
     <h2>Задачи</h2>
@@ -23,5 +24,72 @@
 
     <h3>Ответ сервера:</h3>
     <pre id="result"></pre>
+
+    
+    <h1>Тест Express API (:3000)</h1>
+    <div>
+        <button onclick="testAll()">Прогнать все тесты</button>
+        <button onclick="run('GET /books', () => api('/books'))">GET /books</button>
+        <button onclick="run('GET /books/1', () => api('/books/1'))">GET /books/1</button>
+        <button onclick="run('GET /books/999 (404)', () => api('/books/999'))">GET /books/999</button>
+        <button onclick="run('POST /post', () => postBook('Тестовая книга ' + Date.now()))">POST /post</button>
+        <button onclick="run('DELETE /books/delete/4', () => api('/books/delete/4', { method: 'DELETE' }))">DELETE /books/delete/4</button>
+    </div>
+    <pre id="out">Нажми кнопку...</pre>
+
+    <script>
+        const API = 'http://localhost:3000';
+        const out = document.getElementById('out');
+        let log = '';
+
+        function print(label, status, body) {
+            const cls = status >= 200 && status < 300 ? 'ok' : 'err';
+            log += `<div class="${cls}"><b>[${status}] ${label}</b>\n${body}\n</div>`;
+            out.innerHTML = log;
+        }
+
+        async function api(path, opts = {}) {
+            const res = await fetch(API + path, opts);
+            let body = '';
+            if (res.status !== 204) {
+                const text = await res.text();
+                try { body = JSON.stringify(JSON.parse(text), null, 2); }
+                catch { body = text; }
+            }
+            print(`${opts.method || 'GET'} ${path}`, res.status, body || '(пусто)');
+            return res;
+        }
+
+        async function postBook(title) {
+    const body = new URLSearchParams();
+    body.append('bookName', title);
+    return api('/post', { method: 'POST', body });
+}
+
+        async function run(label, fn) {
+            log = '';
+            out.textContent = '...';
+            try { await fn(); }
+            catch (e) { out.innerHTML = `<span class="err">Ошибка: ${e.message}</span>`; }
+        }
+
+        async function testAll() {
+            log = '';
+            out.textContent = 'Идёт прогон...';
+            try {
+                await api('/books');                         
+                await api('/books/1');                       
+                await api('/books/999');                     
+                await postBook('Тестовая книга');             
+                await api('/books');                        
+                await api('/books/delete/999', { method: 'DELETE' }); 
+               
+                await api('/books/delete/4', { method: 'DELETE' });   
+                await api('/books');                        
+            } catch (e) {
+                print('EXCEPTION', 0, e.message);
+            }
+        }
+    </script>
 </body>
 </html>

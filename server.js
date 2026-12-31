@@ -1,5 +1,6 @@
 const express = require("express");
 
+
 const urlencoderParser = express.urlencoded({extended: false});
 
 let books = [
@@ -10,8 +11,17 @@ let books = [
 let port = 3000;
 let nextIndex = 4;
 
-//создаем объект приложения
+
 const app = express();
+
+app.use((req, res, next) => {
+    res.set('Access-Control-Allow-Origin', '*');
+    res.set('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type');
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+});
+
 
 //базовый вид обработчика для маршрута "/"
 app.get("/", function (req, res) {
@@ -57,7 +67,7 @@ app.post("/post", urlencoderParser, function(req, res){
 
     books.push(newBook);
 
-    res.redirect("books");
+    res.redirect("/books");
 });
 
 app.delete("/books/:id", validateId, function(req, res) {
