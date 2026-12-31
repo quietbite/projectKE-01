@@ -60,5 +60,16 @@ app.post("/post", urlencoderParser, function(req, res){
     res.redirect("books");
 });
 
+app.delete("/books/:id", validateId, function(req, res) {
+    const index = books.findIndex(b => b.id === req.bookId);
+
+    if (index === -1) {
+        return res.status(404).json({ error: "Не найдено книги с таким id" });
+    }
+
+    const deletedBook = books.splice(index, 1)[0];
+    res.status(200).json({ message: "Книга удалена", deleted: deletedBook });
+});
+
 console.log(`http://localhost:${port}/books`);
 app.listen(port);

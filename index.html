@@ -8,11 +8,14 @@
 <body>
     <he>Введите данные</he>
     <form method="post" action="/post">
-
         <label>Название книги</label><br>
         <input type="text" name="bookName"/>
-
         <input type="submit" value="Отправить"/>
+    </form>
+        <form method="delete" action="/delete">
+        <label>id для удаления</label><br>
+        <input type="number" name="bookId"/>
+        <input type="submit" value="удалить"/>
     </form>
 </body>
 
