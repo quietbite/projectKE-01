@@ -2,10 +2,11 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8" />
-    <title>Books API Test (Express)</title>
+    <title>Books API and Tasks API Test (Express&FastAPI)</title>
 
 </head>
 <body>
+    <h1>Тест FastAPI(:8000)</h1>
     <h2>Задачи</h2>
     <button onclick="fetch('http://127.0.0.1:8000/tasks').then(r => r.text()).then(t => result.textContent = t)">GET /tasks</button>
     <button onclick="fetch('http://127.0.0.1:8000/tasks/search?q=созвон').then(r => r.text()).then(t => result.textContent = t)">GET /tasks/search</button>
